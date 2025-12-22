@@ -1,11 +1,16 @@
-## My Project
+# Sample Smart Legal Entities Extractor
 
-TODO: Fill this README out!
+A monorepo containing the backend API and frontend application for extracting structured data from contract documents using AI and knowledge graphs.
 
-Be sure to:
+## Structure
 
-* Change the title in this README
-* Edit your repository description on GitHub
+- **Backend**: REST API built with AWS CDK for contract processing and entity extraction
+- **Frontend**: React application for uploading contracts and viewing extracted data
+
+## Getting Started
+
+- For backend deployment instructions, see [Backend/README.md](Backend/README.md)
+- For frontend setup and running instructions, see [Frontend/README.md](Frontend/README.md)
 
 ## Security
 

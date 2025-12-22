@@ -1,0 +1,40 @@
+# Licensed under the MIT License. See the LICENSE accompanying this file
+# for the specific language governing permissions and limitations under
+# the License.
+
+target-version = "py313"
+line-length = 120
+indent-width = 2
+
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # Pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+]
+
+ignore = [
+    "E501",  # Line too long (handled by formatter)
+]
+
+exclude = [
+    ".git",
+    "__pycache__",
+    "cdk.out",
+    ".venv",
+    "venv",
+    "node_modules",
+]
+
+[format]
+quote-style = "double"
+indent-style = "space"
+
+[lint.isort]
+known-first-party = ["backend", "pace_constructs"]
+split-on-trailing-comma = false
+force-single-line = false
+force-wrap-aliases = false

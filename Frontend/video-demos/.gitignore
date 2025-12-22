@@ -1,0 +1,18 @@
+# Exclude test results and generated videos
+test-results/
+
+# Exclude Playwright reports
+playwright-report/
+
+# Exclude Playwright cache
+.playwright/
+
+# Exclude node modules
+node_modules/
+
+# Exclude environment files
+.env
+.env.local
+
+# Exclude Polly audio cache
+.cache/

@@ -1,0 +1,125 @@
+{
+  "home": {
+    "searchPlaceholder": "Procure contratos",
+    "upload": {
+      "dropHere": "Solte aqui",
+      "pdfOnly": "Apenas PDF",
+      "sendContract": "Enviar contrato",
+      "language": "Idioma do documento",
+      "modalDescription": "Selecione um documento PDF e escolha o idioma do documento.",
+      "dragOrClick": "Arraste o contrato ou clique aqui",
+      "uploading": "Enviando...",
+      "submit": "Enviar"
+    },
+    "status": {
+      "all": "Todos os status",
+      "RUNNING": "Processando",
+      "SUCCEEDED": "Concluído",
+      "FAILED": "Falhou",
+      "TIMED_OUT": "Tempo Esgotado",
+      "ABORTED": "Cancelado"
+    }
+  },
+  "common": {
+    "cancel": "Cancelar",
+    "previous": "Anterior",
+    "next": "Próxima",
+    "reset": "Resetar",
+    "page": "Página"
+  },
+  "upload": {
+    "success": "Contrato enviado com sucesso",
+    "error": "Falha no envio"
+  },
+  "table": {
+    "noResults": "Nenhum resultado.",
+    "showing": "Mostrando {{start}}-{{end}} de {{total}}",
+    "rowsPerPage": "Linhas por página",
+    "previous": "Anterior",
+    "next": "Próxima",
+    "pageOf": "Página {{page}} de {{total}}"
+  },
+  "jobs": {
+    "columns": {
+      "filename": "Arquivo",
+      "sentAt": "Enviado em",
+      "finishedAt": "Concluído em",
+      "status": "Status"
+    }
+  },
+  "job": {
+    "contract": "Contrato",
+    "contractData": "Dados do Contrato",
+    "contractDataJson": "Dados do Contrato (JSON)",
+    "reasoning": "Raciocínio",
+    "formView": "Visão Formulário",
+    "jsonView": "Visão JSON",
+    "zoomOut": "Diminuir Zoom",
+    "zoomIn": "Aumentar Zoom",
+    "resetZoom": "Resetar Zoom",
+    "previousPage": "Página anterior",
+    "nextPage": "Próxima página",
+    "pageOf": "Página {{page}} de {{total}}",
+    "loadingPdf": "Carregando documento PDF...",
+    "pdfLoadError": "Falha ao carregar PDF",
+    "pdfLoadErrorDetail": "Por favor, verifique se o arquivo PDF existe"
+  },
+  "form": {
+    "companyInfo": "Informações da Empresa",
+    "contractInfo": "Informações do Contrato",
+    "officers": "Administradores",
+    "showSource": "Mostrar fonte",
+    "notSpecified": "Não especificado",
+    "notInformed": "Não informado",
+    "limitation": "Limitação",
+    "limitationNotSpecified": "Limitação não especificada",
+    "companyName": "Nome da empresa",
+    "corporateName": "Nome da empresa",
+    "cnpj": "CNPJ",
+    "ein": "EIN",
+    "address": "Endereço",
+    "stateOfIncorporation": "Estado de constituição",
+    "incorporationDate": "Data de constituição",
+    "contractDate": "Data do contrato",
+    "filingDate": "Data de registro",
+    "certificateInfo": "Informações do Certificado",
+    "effectiveDate": "Data de vigência",
+    "expirationDate": "Data de vencimento",
+    "name": "Nome",
+    "cpf": "CPF",
+    "position": "Cargo",
+    "term": "Mandato",
+    "powers": "Poderes",
+    "limitations": "Limitações",
+    "restrictions": "Restrições",
+    "governanceBody": "Órgão deliberativo",
+    "source": "Fonte",
+    "page": "Página",
+    "excerpt": "Trecho",
+    "signingDate": "Data de assinatura",
+    "active": "Vigente",
+    "defaultGovernanceRestrictions": "Restrições de governança padrão",
+    "noDefaultRestriction": "Nenhuma restrição padrão",
+    "requires": "Requer",
+    "signatures": "assinaturas",
+    "present": "presente",
+    "since": "Desde",
+    "datesNotFound": "Datas não localizadas",
+    "undetermined": "Indeterminado"
+  },
+  "json": {
+    "sources": "Fontes",
+    "copy": "Copiar",
+    "searchPlaceholder": "Procurar em JSON..."
+  },
+  "errors": {
+    "title": "Ops!",
+    "message": "Desculpe, ocorreu um erro inesperado.",
+    "backHome": "Voltar ao início",
+    "errorObject": "Objeto de Erro"
+  },
+  "aiDisclaimer": {
+    "text": "A IA pode cometer erros. Todos os dados devem ser revisados antes de tomar decisões.",
+    "linkText": "Política de IA Responsável da AWS"
+  }
+}

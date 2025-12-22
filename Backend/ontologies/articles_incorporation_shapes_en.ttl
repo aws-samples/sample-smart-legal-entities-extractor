@@ -1,0 +1,302 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.com/incorporation#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+### Shape: Every named graph that contains extracted data must have a source
+ex:NamedGraphSourceShape a sh:NodeShape ;
+    sh:sparql [
+        sh:message "Every named graph containing extracted data must have a source (derivedFrom)." ;
+        sh:select """
+            SELECT ?graph
+            WHERE {
+                GRAPH ?graph { 
+                    ?s ?p ?o .
+                    FILTER EXISTS { 
+                        ?s a ?type . 
+                        FILTER(?type IN (ex:Officer, ex:PowerAssignment, ex:CertificateOfIncorporation, ex:Corporation))
+                    }
+                }
+                FILTER(?graph != <urn:x-arq:DefaultGraph>)
+                FILTER NOT EXISTS { ?graph ex:derivedFrom ?source . }
+            }
+        """ ;
+    ] .
+
+### Shape: Every source must have required fields
+ex:ContractSourceShape a sh:NodeShape ;
+    sh:targetClass ex:ContractSource ;
+    sh:property [
+        sh:path ex:article ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Source must have article identification." ;
+    ] ;
+    sh:property [
+        sh:path ex:rationale ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Source must have extraction rationale." ;
+    ] ;
+    sh:property [
+        sh:path ex:excerpt ;
+        sh:minCount 0 ;
+        sh:datatype xsd:string ;
+    ] .
+
+### Shape: Validate that key extracted data has sourcing
+ex:OfficerWithSourceShape a sh:NodeShape ;
+    sh:targetClass ex:Officer ;
+    sh:sparql [
+        sh:message "Officer must be in a named graph with a source." ;
+        sh:select """
+            SELECT ?this
+            WHERE {
+                ?this a ex:Officer .
+                FILTER NOT EXISTS {
+                    GRAPH ?g { ?this ?p ?o . }
+                    ?g ex:derivedFrom ?source .
+                    ?source a ex:ContractSource .
+                }
+            }
+        """ ;
+    ] .
+
+### Shape: Validate that PowerAssignment has sourcing
+ex:PowerAssignmentWithSourceShape a sh:NodeShape ;
+    sh:targetClass ex:PowerAssignment ;
+    sh:sparql [
+        sh:message "Power assignment must be in a named graph with a source." ;
+        sh:select """
+            SELECT ?this
+            WHERE {
+                ?this a ex:PowerAssignment .
+                FILTER NOT EXISTS {
+                    GRAPH ?g { ?this ?p ?o . }
+                    ?g ex:derivedFrom ?source .
+                    ?source a ex:ContractSource .
+                }
+            }
+        """ ;
+    ] .
+
+### Shape: Validate that signatureDate property has sourcing
+ex:SignatureDateWithSourceShape a sh:NodeShape ;
+    sh:targetClass ex:CertificateOfIncorporation ;
+    sh:sparql [
+        sh:message "The signatureDate property must be in a named graph with source." ;
+        sh:select """
+            SELECT ?this
+            WHERE {
+                ?this a ex:CertificateOfIncorporation .
+                ?this ex:signatureDate ?date .
+                FILTER NOT EXISTS {
+                    GRAPH ?g { ?this ex:signatureDate ?date . }
+                    ?g ex:derivedFrom ?source .
+                    ?source a ex:ContractSource .
+                }
+            }
+        """ ;
+    ] .
+
+### Shape: Corporation must have at least one officer and an EIN
+ex:CorporationShape a sh:NodeShape ;
+    sh:targetClass ex:Corporation ;
+    sh:property [
+        sh:path ex:hasOfficer ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path ex:hasEIN ;
+        sh:minCount 0 ;
+        sh:pattern "^\\d{2}-\\d{7}$" ;
+        sh:message "EIN must be in format 00-0000000" ;
+    ] ;
+    sh:property [
+        sh:path ex:hasCorporateName ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path ex:hasStateOfIncorporation ;
+        sh:minCount 1 ;
+    ] .
+
+### Shape: Officer must have name
+ex:OfficerShape a sh:NodeShape ;
+    sh:targetClass ex:Officer ;
+    sh:property [
+        sh:path ex:hasName ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path ex:hasTerm ;
+        sh:minCount 0 ;
+    ] .
+
+### Shape: Incorporator must have name
+ex:IncorporatorShape a sh:NodeShape ;
+    sh:targetClass ex:Incorporator ;
+    sh:property [
+        sh:path ex:hasName ;
+        sh:minCount 1 ;
+    ] .
+
+### Shape: RegisteredAgent must have name
+ex:RegisteredAgentShape a sh:NodeShape ;
+    sh:targetClass ex:RegisteredAgent ;
+    sh:property [
+        sh:path ex:hasName ;
+        sh:minCount 1 ;
+    ] .
+
+### Shape: Term
+ex:TermShape a sh:NodeShape ;
+    sh:targetClass ex:Term ;
+    sh:property [
+        sh:path ex:hasStartDate ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:pattern "^(?:19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$" ;
+    ] ;
+    sh:property [
+        sh:path ex:hasEndDate ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:pattern "^(?:19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$" ;
+    ] .
+
+### Shape: PowerAssignment must have exactly one forPower
+ex:PowerAssignmentShape a sh:NodeShape ;
+    sh:targetClass ex:PowerAssignment ;
+    sh:property [
+        sh:path ex:forPower ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class ex:Power ;
+    ] ;
+    sh:property [
+        sh:path ex:hasGovernanceRestriction ;
+        sh:minCount 0 ;
+    ] .
+
+### Shape: Power must have description
+ex:PowerShape a sh:NodeShape ;
+    sh:targetClass ex:Power ;
+    sh:property [
+        sh:path ex:hasDescription ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Power must have a textual description." ;
+    ] .
+
+### Shape: Limitation must have valid type
+ex:LimitationShape a sh:NodeShape ;
+    sh:targetClass ex:Limitation ;
+    sh:property [
+        sh:path ex:limitationType ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            ex:RequiresPriorApproval
+            ex:RequiresOtherOfficerSignature
+            ex:TotalProhibition
+            ex:LimitedTerm
+            ex:LimitedTermNoValueDefined
+            ex:OtherLimitationType
+        ) ;
+    ] .
+
+### Conditional: If limitationType is Other, limitationDescription must exist
+ex:LimitationOtherDescriptionShape a sh:NodeShape ;
+    sh:targetClass ex:Limitation ;
+    sh:sparql [
+        sh:message "If limitationType is Other, then limitationDescription must be present." ;
+        sh:select """
+            SELECT ?this
+            WHERE {
+                ?this ex:limitationType ex:OtherLimitationType .
+                FILTER NOT EXISTS { ?this ex:limitationDescription ?desc . }
+            }
+        """ ;
+    ] .
+
+### Conditional: If limitationType is LimitedTerm, hasLimitValue must exist
+ex:LimitationTermValueShape a sh:NodeShape ;
+    sh:targetClass ex:Limitation ;
+    sh:sparql [
+        sh:message "If limitationType is LimitedTerm, then hasLimitValue must be present." ;
+        sh:select """
+            SELECT ?this
+            WHERE {
+                ?this ex:limitationType ex:LimitedTerm .
+                FILTER NOT EXISTS { ?this ex:hasLimitValue ?value . }
+                FILTER NOT EXISTS { ?this ex:limitationType ex:LimitedTermNoValueDefined . }
+            }
+        """ ;
+    ] .
+
+### Shape: GovernanceRestriction must have valid type
+ex:GovernanceRestrictionShape a sh:NodeShape ;
+    sh:targetClass ex:GovernanceRestriction ;
+    sh:property [
+        sh:path ex:governanceRestrictionType ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            ex:StockholdersMeeting
+            ex:BoardMeeting
+            ex:ExecutiveCommittee
+            ex:AnnualMeeting
+            ex:OtherRestrictionType
+        ) ;
+    ] ;
+    sh:property [
+        sh:path ex:signatureComposition ;
+        sh:maxCount 1 ;
+        sh:in (
+            ex:TwoOrMoreOfficers
+            ex:OfficerPlusOfficer
+            ex:OtherNamedOfficer
+            ex:OtherCompositionType
+        ) ;
+    ] .
+
+### Conditional: If governanceRestrictionType is Other, governanceRestrictionDescription must exist
+ex:GovernanceRestrictionOtherDescriptionShape a sh:NodeShape ;
+    sh:targetClass ex:GovernanceRestriction ;
+    sh:sparql [
+        sh:message "If governanceRestrictionType is Other, then governanceRestrictionDescription must be present." ;
+        sh:select """
+            SELECT ?this
+            WHERE {
+                ?this ex:governanceRestrictionType ex:OtherRestrictionType .
+                FILTER NOT EXISTS { ?this ex:governanceRestrictionDescription ?desc . }
+            }
+        """ ;
+    ] .
+
+### Shape: StockDistribution
+ex:StockDistributionShape a sh:NodeShape ;
+    sh:targetClass ex:StockDistribution ;
+    sh:property [
+        sh:path ex:toStockholder ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path ex:numberOfShares ;
+        sh:minCount 1 ;
+    ] .
+
+### Signature date
+ex:CertificateOfIncorporationShape a sh:NodeShape ;
+    sh:targetClass ex:CertificateOfIncorporation ;
+    sh:property [
+        sh:path ex:signatureDate ;
+        sh:datatype xsd:date ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path ex:establishes ;
+        sh:class ex:Corporation ;
+        sh:minCount 1 ;
+    ] .

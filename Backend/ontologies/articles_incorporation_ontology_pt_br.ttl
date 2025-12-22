@@ -1,0 +1,275 @@
+@prefix ex: <http://example.com/contratosocial#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+### Classes
+
+ex:Empresa a rdfs:Class ;
+    rdfs:label "Empresa, a.k.a. Sociedade Limitada"@pt ;
+    rdfs:comment "Empresa com personalidade jurídica própria, regida por contrato social."@pt .
+
+ex:Pessoa a rdfs:Class ;
+    rdfs:label "Pessoa"@pt ;
+    rdfs:comment "Indivíduo identificado por nome e CPF."@pt .
+
+ex:Administrador a rdfs:Class ;
+    rdfs:subClassOf ex:Pessoa ;
+    rdfs:label "Administrador"@pt ;
+    rdfs:comment "Pessoa responsável por representar e administrar a sociedade."@pt .
+
+ex:Poder a rdfs:Class ;
+    rdfs:label "Poder"@pt ;
+    rdfs:comment """
+    Ação ou autoridade que um Administrador pode exercer.
+    Extrair todos os poderes explicitamente mencionados no contrato, incluindo suas limitações e restrições.
+    Não há lista pré-definida de poderes - extrair conforme descrito no documento.
+    """@pt .
+
+ex:AtribuicaoDePoder a rdfs:Class ;
+    rdfs:label "Atribuição de Poder"@pt ;
+    rdfs:comment "Relação que define como um Administrador pode exercer um Poder, incluindo limitações e restrições de governança."@pt .
+
+ex:Limitacao a rdfs:Class ;
+    rdfs:label "Limitação"@pt ;
+    rdfs:comment "Condição ou restrição numérica/quantitativa ou de governança sobre o exercício de um Poder."@pt .
+
+ex:RestricaoDeGovernanca a rdfs:Class ;
+    rdfs:label "Restrição de Governança"@pt ;
+    rdfs:comment "Forma de governança que regula como um Poder pode ser exercido (ex.: assinatura conjunta, prazo limitado)."@pt .
+
+ex:TipoLimitacao a rdfs:Class ;
+    rdfs:label "Tipo de Limitação"@pt .
+
+ex:TipoRestricaoGovernanca a rdfs:Class ;
+    rdfs:label "Tipo de Restrição de Governança"@pt .
+
+ex:ComposicaoAssinaturas a rdfs:Class ;
+    rdfs:label "Composição de Assinaturas"@pt ;
+    rdfs:comment "Define o formato ou arranjo das assinaturas necessárias para um ato de governança."@pt .
+
+ex:Mandato a rdfs:Class ;
+    rdfs:label "Mandato do Administrador"@pt ;
+    rdfs:comment "Informações sobre a vigência do mandato do administrador."@pt .
+
+### Sourcing classes
+
+ex:FonteContrato a rdfs:Class ;
+    rdfs:label "Fonte do Contrato"@pt ;
+    rdfs:comment "Representa uma fonte específica de informação extraída do contrato social."@pt .
+
+ex:clausula a rdf:Property ;
+    rdfs:domain ex:FonteContrato ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "cláusula"@pt ;
+    rdfs:comment "Identificação da cláusula, seção ou página do contrato."@pt .
+
+ex:trecho a rdf:Property ;
+    rdfs:domain ex:FonteContrato ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "trecho"@pt ;
+    rdfs:comment "Transcrição verbatim da fonte da informação extraída."@pt .
+
+ex:justificativa a rdf:Property ;
+    rdfs:domain ex:FonteContrato ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "justificativa"@pt ;
+    rdfs:comment "Justificativa ou racional da extração/inferência da informação."@pt .
+
+### Properties
+
+ex:temAdministrador a rdf:Property ;
+    rdfs:domain ex:Empresa ;
+    rdfs:range ex:Administrador ;
+    rdfs:label "tem administrador"@pt .
+
+ex:temRestricaoDeGovernancaGlobal a rdf:Property ;
+    rdfs:domain ex:Empresa ;
+    rdfs:range ex:RestricaoDeGovernanca ;
+    rdfs:label "restrição de governança global"@pt ;
+    rdfs:comment "Restrições que se aplicam a todos os poderes de todos os administradores."@pt .
+
+ex:temNome a rdf:Property ;
+    rdfs:domain ex:Pessoa ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "tem nome"@pt ;
+    rdfs:comment "Nome completo da pessoa"@pt .
+
+ex:temCPF a rdf:Property ;
+    rdfs:domain ex:Pessoa ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "tem CPF"@pt .
+
+ex:temCargo a rdf:Property ;
+    rdfs:domain ex:Administrador ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "tem Cargo"@pt ;
+    rdfs:comment "Nome do cargo do administrador."@pt .
+
+ex:temMandato a rdf:Property ;
+    rdfs:domain ex:Administrador ;
+    rdfs:range ex:Mandato ;
+    rdfs:label "Mandato do administrador"@pt .
+
+ex:temDataInicio a rdf:Property ;
+    rdfs:domain ex:Mandato ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "tem data de início do mandato explícita"@pt .
+
+ex:temDataFim a rdf:Property ;
+    rdfs:domain ex:Mandato ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "tem data final do mandato explícita"@pt .
+
+ex:temDatasVigenciaNaoLocalizadas a rdf:Property ;
+    rdfs:domain ex:Mandato ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "tem datas de vigência não localizadas"@pt .
+
+ex:restricaoGovernancaPadrao a rdf:Property ;
+    rdfs:domain ex:Administrador ;
+    rdfs:range ex:RestricaoDeGovernanca ;
+    rdfs:label "restrição de governança padrão"@pt .
+
+ex:temCNPJ a rdf:Property ;
+    rdfs:domain ex:Empresa ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "tem CNPJ"@pt .
+
+ex:temNomeEmpresarial a rdf:Property ;
+    rdfs:domain ex:Empresa ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "nome empresarial"@pt .
+
+ex:temDataConstituicao a rdf:Property ;
+    rdfs:domain ex:Empresa ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "tem Data de Constituição"@pt .
+
+ex:temAtribuicaoDePoder a rdf:Property ;
+    rdfs:domain ex:Administrador ;
+    rdfs:range ex:AtribuicaoDePoder ;
+    rdfs:label "tem atribuição de poder"@pt .
+
+ex:paraPoder a rdf:Property ;
+    rdfs:domain ex:AtribuicaoDePoder ;
+    rdfs:range ex:Poder ;
+    rdfs:label "para poder"@pt .
+
+ex:temDescricao a rdf:Property ;
+    rdfs:domain ex:Poder ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "descrição do poder"@pt ;
+    rdfs:comment "Descrição textual do poder conforme mencionado no contrato."@pt .
+
+ex:temLimitacao a rdf:Property ;
+    rdfs:domain ex:AtribuicaoDePoder ;
+    rdfs:range ex:Limitacao ;
+    rdfs:label "tem limitação"@pt .
+
+ex:temValorLimite a rdf:Property ;
+    rdfs:domain ex:Limitacao ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "valor limite"@pt .
+
+ex:temRestricaoDeGovernanca a rdf:Property ;
+    rdfs:domain ex:AtribuicaoDePoder ;
+    rdfs:range ex:RestricaoDeGovernanca ;
+    rdfs:label "tem restrição de governança"@pt .
+
+ex:tipoLimitacao a rdf:Property ;
+    rdfs:domain ex:Limitacao ;
+    rdfs:range ex:TipoLimitacao ;
+    rdfs:label "tipo de limitação"@pt .
+
+ex:descricaoLimitacao a rdf:Property ;
+    rdfs:domain ex:Limitacao ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "descrição da limitação"@pt .
+
+ex:tipoRestricaoGovernanca a rdf:Property ;
+    rdfs:domain ex:RestricaoDeGovernanca ;
+    rdfs:range ex:TipoRestricaoGovernanca ;
+    rdfs:label "tipo de restrição de governança"@pt .
+
+ex:descricaoRestricaoGovernanca a rdf:Property ;
+    rdfs:domain ex:RestricaoDeGovernanca ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "descrição da restrição de governança"@pt .
+
+ex:numeroMinimoAssinaturas a rdf:Property ;
+    rdfs:domain ex:RestricaoDeGovernanca ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "número mínimo de assinaturas"@pt .
+
+ex:composicaoAssinaturas a rdf:Property ;
+    rdfs:domain ex:RestricaoDeGovernanca ;
+    rdfs:range ex:ComposicaoAssinaturas ;
+    rdfs:label "composição das assinaturas"@pt .
+
+### Individuals - Tipos Fixos de Limitação
+
+ex:ExigeAprovacaoPrevia a ex:TipoLimitacao ;
+    rdfs:label "Exige aprovação prévia"@pt .
+
+ex:ExigeAssinaturaOutroCargo a ex:TipoLimitacao ;
+    rdfs:label "Exige assinatura de outro cargo"@pt .
+
+ex:VedacaoTotalAoAto a ex:TipoLimitacao ;
+    rdfs:label "Vedação total ao ato"@pt ;
+    rdfs:comment "Quando um poder é explicitamente vedado."@pt .
+
+ex:PrazoLimitado a ex:TipoLimitacao ;
+    rdfs:label "Prazo Limitado"@pt .
+
+ex:PrazoLimitadoSemValorDefinido a ex:TipoLimitacao ;
+    rdfs:label "Prazo limitado sem valor definido"@pt .
+
+ex:OutroTipoLimitacao a ex:TipoLimitacao ;
+    rdfs:label "Outro"@pt .
+
+### Individuals - Tipos Fixos de Restrição de Governança
+
+ex:ReuniaoSocios a ex:TipoRestricaoGovernanca ;
+    rdfs:label "Reunião de Sócios"@pt .
+
+ex:ReuniaoDiretoria a ex:TipoRestricaoGovernanca ;
+    rdfs:label "Reunião de Diretoria"@pt .
+
+ex:ConselhoAdministracao a ex:TipoRestricaoGovernanca ;
+    rdfs:label "Conselho de Administração"@pt .
+
+ex:AssembleiaGeral a ex:TipoRestricaoGovernanca ;
+    rdfs:label "Assembleia Geral"@pt .
+
+ex:OutroTipoRestricao a ex:TipoRestricaoGovernanca ;
+    rdfs:label "Outro"@pt .
+
+### Individuals - Lista Fixa de Composição de Assinaturas
+
+ex:DoisOuMaisDiretores a ex:ComposicaoAssinaturas ;
+    rdfs:label "Dois ou mais Diretores"@pt .
+
+ex:DiretorMaisProcurador a ex:ComposicaoAssinaturas ;
+    rdfs:label "Diretor + Procurador"@pt .
+
+ex:OutroAdministradorNomeado a ex:ComposicaoAssinaturas ;
+    rdfs:label "Outro Administrador Nomeado"@pt .
+
+ex:OutroTipoComposicao a ex:ComposicaoAssinaturas ;
+    rdfs:label "Outro"@pt .
+
+### Modelando o contrato
+
+ex:ContratoSocial a rdfs:Class ;
+    rdfs:label "Instância do Contrato Social"@pt .
+
+ex:dataAssinatura a rdf:Property ;
+    rdfs:label "Data de Assinatura"@pt ;
+    rdfs:domain ex:ContratoSocial ;
+    rdfs:range xsd:date .
+
+ex:estabelece a rdf:Property ;
+    rdfs:label "Contrato Social estabelece a Empresa"@pt ;
+    rdfs:domain ex:ContratoSocial ;
+    rdfs:range ex:Empresa .

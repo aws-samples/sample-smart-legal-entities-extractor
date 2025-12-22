@@ -1,0 +1,363 @@
+@prefix ex: <http://example.com/incorporation#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+### Classes
+
+ex:Corporation a rdfs:Class ;
+    rdfs:label "Corporation"@en ;
+    rdfs:comment "A legal entity incorporated under state law, governed by its Certificate of Incorporation and Bylaws."@en .
+
+ex:Person a rdfs:Class ;
+    rdfs:label "Person"@en ;
+    rdfs:comment "An individual identified by name."@en .
+
+ex:Officer a rdfs:Class ;
+    rdfs:subClassOf ex:Person ;
+    rdfs:label "Officer"@en ;
+    rdfs:comment "A person holding an executive position (President, Secretary, Treasurer) responsible for day-to-day operations and authorized to act on behalf of the corporation."@en .
+
+ex:Incorporator a rdfs:Class ;
+    rdfs:subClassOf ex:Person ;
+    rdfs:label "Incorporator"@en ;
+    rdfs:comment "A person who signs the Certificate of Incorporation to form the corporation. Equivalent to founding partner (sócio fundador) in Brazilian law."@en .
+
+ex:RegisteredAgent a rdfs:Class ;
+    rdfs:subClassOf ex:Person ;
+    rdfs:label "Registered Agent"@en ;
+    rdfs:comment "The person or entity designated to receive legal documents on behalf of the corporation. Required by US state law."@en .
+
+ex:Power a rdfs:Class ;
+    rdfs:label "Power"@en ;
+    rdfs:comment """
+    An action or authority that an Officer may exercise.
+    Extract all powers explicitly mentioned in the document, including limitations and restrictions.
+    There is no predefined list of powers - extract as described in the document.
+    """@en .
+
+ex:PowerAssignment a rdfs:Class ;
+    rdfs:label "Power Assignment"@en ;
+    rdfs:comment "A relationship defining how an Officer may exercise a Power, including limitations and governance restrictions."@en .
+
+ex:Limitation a rdfs:Class ;
+    rdfs:label "Limitation"@en ;
+    rdfs:comment "A numerical/quantitative condition or governance restriction on the exercise of a Power."@en .
+
+ex:GovernanceRestriction a rdfs:Class ;
+    rdfs:label "Governance Restriction"@en ;
+    rdfs:comment "A form of governance regulating how a Power may be exercised (e.g., joint signature, limited term)."@en .
+
+ex:LimitationType a rdfs:Class ;
+    rdfs:label "Limitation Type"@en .
+
+ex:GovernanceRestrictionType a rdfs:Class ;
+    rdfs:label "Governance Restriction Type"@en .
+
+ex:SignatureComposition a rdfs:Class ;
+    rdfs:label "Signature Composition"@en ;
+    rdfs:comment "Defines the format or arrangement of signatures required for a governance act."@en .
+
+ex:Term a rdfs:Class ;
+    rdfs:label "Officer Term"@en ;
+    rdfs:comment "Information about the officer's term of service."@en .
+
+ex:StockDistribution a rdfs:Class ;
+    rdfs:label "Stock Distribution"@en ;
+    rdfs:comment "The allocation of shares to a stockholder. Equivalent to capital participation (participação no capital) in Brazilian law."@en .
+
+### Sourcing classes
+
+ex:ContractSource a rdfs:Class ;
+    rdfs:label "Contract Source"@en ;
+    rdfs:comment "Represents a specific source of information extracted from the Certificate of Incorporation."@en .
+
+ex:article a rdf:Property ;
+    rdfs:domain ex:ContractSource ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "article"@en ;
+    rdfs:comment "Identification of the article, section, or page of the document."@en .
+
+ex:excerpt a rdf:Property ;
+    rdfs:domain ex:ContractSource ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "excerpt"@en ;
+    rdfs:comment "Verbatim transcription of the source of the extracted information."@en .
+
+ex:rationale a rdf:Property ;
+    rdfs:domain ex:ContractSource ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "rationale"@en ;
+    rdfs:comment "Justification or reasoning for the extraction/inference of the information."@en .
+
+### Corporation Properties
+
+ex:hasOfficer a rdf:Property ;
+    rdfs:domain ex:Corporation ;
+    rdfs:range ex:Officer ;
+    rdfs:label "has officer"@en .
+
+ex:hasIncorporator a rdf:Property ;
+    rdfs:domain ex:Corporation ;
+    rdfs:range ex:Incorporator ;
+    rdfs:label "has incorporator"@en .
+
+ex:hasRegisteredAgent a rdf:Property ;
+    rdfs:domain ex:Corporation ;
+    rdfs:range ex:RegisteredAgent ;
+    rdfs:label "has registered agent"@en .
+
+ex:hasGlobalGovernanceRestriction a rdf:Property ;
+    rdfs:domain ex:Corporation ;
+    rdfs:range ex:GovernanceRestriction ;
+    rdfs:label "global governance restriction"@en ;
+    rdfs:comment "Restrictions that apply to all powers of all officers."@en .
+
+ex:hasEIN a rdf:Property ;
+    rdfs:domain ex:Corporation ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "has EIN"@en ;
+    rdfs:comment "Employer Identification Number (federal tax ID). Equivalent to CNPJ in Brazilian law."@en .
+
+ex:hasCorporateName a rdf:Property ;
+    rdfs:domain ex:Corporation ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "corporate name"@en .
+
+ex:hasIncorporationDate a rdf:Property ;
+    rdfs:domain ex:Corporation ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "has Incorporation Date"@en .
+
+ex:hasStateOfIncorporation a rdf:Property ;
+    rdfs:domain ex:Corporation ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "state of incorporation"@en .
+
+ex:hasRegisteredAddress a rdf:Property ;
+    rdfs:domain ex:Corporation ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "registered address"@en .
+
+ex:hasPurpose a rdf:Property ;
+    rdfs:domain ex:Corporation ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "business purpose"@en .
+
+### Capital Stock Properties
+
+ex:hasTotalAuthorizedShares a rdf:Property ;
+    rdfs:domain ex:Corporation ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "total authorized shares"@en .
+
+ex:hasParValue a rdf:Property ;
+    rdfs:domain ex:Corporation ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "par value per share"@en .
+
+ex:hasInitialCapital a rdf:Property ;
+    rdfs:domain ex:Corporation ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "initial capital"@en .
+
+ex:hasStockDistribution a rdf:Property ;
+    rdfs:domain ex:Corporation ;
+    rdfs:range ex:StockDistribution ;
+    rdfs:label "has stock distribution"@en .
+
+ex:toStockholder a rdf:Property ;
+    rdfs:domain ex:StockDistribution ;
+    rdfs:range ex:Person ;
+    rdfs:label "to stockholder"@en .
+
+ex:numberOfShares a rdf:Property ;
+    rdfs:domain ex:StockDistribution ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "number of shares"@en .
+
+ex:shareValue a rdf:Property ;
+    rdfs:domain ex:StockDistribution ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "share value"@en .
+
+### Person Properties
+
+ex:hasName a rdf:Property ;
+    rdfs:domain ex:Person ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "has name"@en ;
+    rdfs:comment "Full name of the person."@en .
+
+ex:hasAddress a rdf:Property ;
+    rdfs:domain ex:Person ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "has address"@en .
+
+ex:hasOccupation a rdf:Property ;
+    rdfs:domain ex:Incorporator ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "has occupation"@en .
+
+### Officer Properties
+
+ex:hasTitle a rdf:Property ;
+    rdfs:domain ex:Officer ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "has Title"@en ;
+    rdfs:comment "Title of the officer (e.g., President, Secretary)."@en .
+
+ex:hasTerm a rdf:Property ;
+    rdfs:domain ex:Officer ;
+    rdfs:range ex:Term ;
+    rdfs:label "Officer term"@en .
+
+ex:hasStartDate a rdf:Property ;
+    rdfs:domain ex:Term ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "has explicit term start date"@en .
+
+ex:hasEndDate a rdf:Property ;
+    rdfs:domain ex:Term ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "has explicit term end date"@en .
+
+ex:hasTermDatesNotFound a rdf:Property ;
+    rdfs:domain ex:Term ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "term dates not found"@en .
+
+ex:defaultGovernanceRestriction a rdf:Property ;
+    rdfs:domain ex:Officer ;
+    rdfs:range ex:GovernanceRestriction ;
+    rdfs:label "default governance restriction"@en .
+
+### Power Assignment Properties
+
+ex:hasPowerAssignment a rdf:Property ;
+    rdfs:domain ex:Officer ;
+    rdfs:range ex:PowerAssignment ;
+    rdfs:label "has power assignment"@en .
+
+ex:forPower a rdf:Property ;
+    rdfs:domain ex:PowerAssignment ;
+    rdfs:range ex:Power ;
+    rdfs:label "for power"@en .
+
+ex:hasDescription a rdf:Property ;
+    rdfs:domain ex:Power ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "power description"@en ;
+    rdfs:comment "Textual description of the power as mentioned in the document."@en .
+
+ex:hasLimitation a rdf:Property ;
+    rdfs:domain ex:PowerAssignment ;
+    rdfs:range ex:Limitation ;
+    rdfs:label "has limitation"@en .
+
+ex:hasLimitValue a rdf:Property ;
+    rdfs:domain ex:Limitation ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "limit value"@en .
+
+ex:hasGovernanceRestriction a rdf:Property ;
+    rdfs:domain ex:PowerAssignment ;
+    rdfs:range ex:GovernanceRestriction ;
+    rdfs:label "has governance restriction"@en .
+
+ex:limitationType a rdf:Property ;
+    rdfs:domain ex:Limitation ;
+    rdfs:range ex:LimitationType ;
+    rdfs:label "limitation type"@en .
+
+ex:limitationDescription a rdf:Property ;
+    rdfs:domain ex:Limitation ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "limitation description"@en .
+
+ex:governanceRestrictionType a rdf:Property ;
+    rdfs:domain ex:GovernanceRestriction ;
+    rdfs:range ex:GovernanceRestrictionType ;
+    rdfs:label "governance restriction type"@en .
+
+ex:governanceRestrictionDescription a rdf:Property ;
+    rdfs:domain ex:GovernanceRestriction ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "governance restriction description"@en .
+
+ex:minimumSignatures a rdf:Property ;
+    rdfs:domain ex:GovernanceRestriction ;
+    rdfs:range rdfs:Literal ;
+    rdfs:label "minimum number of signatures"@en .
+
+ex:signatureComposition a rdf:Property ;
+    rdfs:domain ex:GovernanceRestriction ;
+    rdfs:range ex:SignatureComposition ;
+    rdfs:label "signature composition"@en .
+
+### Individuals - Fixed Limitation Types
+
+ex:RequiresPriorApproval a ex:LimitationType ;
+    rdfs:label "Requires prior approval"@en .
+
+ex:RequiresOtherOfficerSignature a ex:LimitationType ;
+    rdfs:label "Requires signature of another officer"@en .
+
+ex:TotalProhibition a ex:LimitationType ;
+    rdfs:label "Total prohibition"@en ;
+    rdfs:comment "When a power is explicitly prohibited."@en .
+
+ex:LimitedTerm a ex:LimitationType ;
+    rdfs:label "Limited Term"@en .
+
+ex:LimitedTermNoValueDefined a ex:LimitationType ;
+    rdfs:label "Limited term without defined value"@en .
+
+ex:OtherLimitationType a ex:LimitationType ;
+    rdfs:label "Other"@en .
+
+### Individuals - Fixed Governance Restriction Types
+
+ex:StockholdersMeeting a ex:GovernanceRestrictionType ;
+    rdfs:label "Stockholders Meeting"@en .
+
+ex:BoardMeeting a ex:GovernanceRestrictionType ;
+    rdfs:label "Board Meeting"@en .
+
+ex:ExecutiveCommittee a ex:GovernanceRestrictionType ;
+    rdfs:label "Executive Committee"@en .
+
+ex:AnnualMeeting a ex:GovernanceRestrictionType ;
+    rdfs:label "Annual Meeting"@en .
+
+ex:OtherRestrictionType a ex:GovernanceRestrictionType ;
+    rdfs:label "Other"@en .
+
+### Individuals - Fixed Signature Composition
+
+ex:TwoOrMoreOfficers a ex:SignatureComposition ;
+    rdfs:label "Two or more Officers"@en .
+
+ex:OfficerPlusOfficer a ex:SignatureComposition ;
+    rdfs:label "Officer + Officer"@en .
+
+ex:OtherNamedOfficer a ex:SignatureComposition ;
+    rdfs:label "Other Named Officer"@en .
+
+ex:OtherCompositionType a ex:SignatureComposition ;
+    rdfs:label "Other"@en .
+
+### Modeling the Certificate
+
+ex:CertificateOfIncorporation a rdfs:Class ;
+    rdfs:label "Certificate of Incorporation Instance"@en .
+
+ex:signatureDate a rdf:Property ;
+    rdfs:label "Signature Date"@en ;
+    rdfs:domain ex:CertificateOfIncorporation ;
+    rdfs:range xsd:date .
+
+ex:establishes a rdf:Property ;
+    rdfs:label "Certificate establishes the Corporation"@en ;
+    rdfs:domain ex:CertificateOfIncorporation ;
+    rdfs:range ex:Corporation .

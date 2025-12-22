@@ -1,0 +1,18 @@
+# Smart Legal Entity Extractor - Application Properties
+# Run `python scripts/apply_app_properties.py`
+
+# Language Model ID (Global configuration)
+# Note: Ensure the model is enabled in Amazon Bedrock console (Model access)
+# For cross-region inference, use inference profile IDs (us.amazon.nova-*, us.anthropic.*)
+LanguageModelId: "us.anthropic.claude-haiku-4-5-20251001-v1:0"
+
+# LanguageModelId: "us.amazon.nova-2-lite-v1:0"
+# LanguageModelId: "us.amazon.nova-2-pro-preview-20251202-v1:0"
+# LanguageModelId: "us.anthropic.claude-sonnet-4-20250514-v1:0"
+# LanguageModelId: "us.anthropic.claude-haiku-4-5-20251001-v1:0"
+
+# Task-specific overrides
+# LanguageDetection/LanguageModelId: "us.amazon.nova-2-lite-v1:0"
+# LanguageDetection/MaxTokens: 500
+# EntityExtraction/LanguageModelId: "us.amazon.nova-2-pro-preview-20251202-v1:0"
+# EntityExtraction/MaxTokens: 45000

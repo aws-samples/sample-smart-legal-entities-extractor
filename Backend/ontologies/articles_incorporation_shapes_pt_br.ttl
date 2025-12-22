@@ -1,0 +1,272 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <http://example.com/contratosocial#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+### Shape: Every named graph that contains extracted data must have a source
+ex:NamedGraphSourceShape a sh:NodeShape ;
+    sh:sparql [
+        sh:message "Todo grafo nomeado que contém dados extraídos deve ter uma fonte (derivadaDe)." ;
+        sh:select """
+            SELECT ?graph
+            WHERE {
+                GRAPH ?graph { 
+                    ?s ?p ?o .
+                    FILTER EXISTS { 
+                        ?s a ?type . 
+                        FILTER(?type IN (ex:Administrador, ex:AtribuicaoDePoder, ex:ContratoSocial, ex:Empresa))
+                    }
+                }
+                FILTER(?graph != <urn:x-arq:DefaultGraph>)
+                FILTER NOT EXISTS { ?graph ex:derivadaDe ?fonte . }
+            }
+        """ ;
+    ] .
+
+### Shape: Every fonte must have required fields
+ex:FonteContratoShape a sh:NodeShape ;
+    sh:targetClass ex:FonteContrato ;
+    sh:property [
+        sh:path ex:clausula ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Fonte deve ter identificação da cláusula." ;
+    ] ;
+    sh:property [
+        sh:path ex:justificativa ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Fonte deve ter justificativa da extração." ;
+    ] ;
+    sh:property [
+        sh:path ex:trecho ;
+        sh:minCount 0 ;
+        sh:datatype xsd:string ;
+    ] .
+
+### Shape: Validate that key extracted data has sourcing
+ex:AdministradorComFonteShape a sh:NodeShape ;
+    sh:targetClass ex:Administrador ;
+    sh:sparql [
+        sh:message "Administrador deve estar em um grafo nomeado com uma fonte." ;
+        sh:select """
+            SELECT ?this
+            WHERE {
+                ?this a ex:Administrador .
+                FILTER NOT EXISTS {
+                    GRAPH ?g { ?this ?p ?o . }
+                    ?g ex:derivadaDe ?fonte .
+                    ?fonte a ex:FonteContrato .
+                }
+            }
+        """ ;
+    ] .
+
+### Shape: Validate that AtribuicaoDePoder has sourcing
+ex:AtribuicaoDePoderComFonteShape a sh:NodeShape ;
+    sh:targetClass ex:AtribuicaoDePoder ;
+    sh:sparql [
+        sh:message "Atribuição de poder deve estar em um grafo nomeado com uma fonte." ;
+        sh:select """
+            SELECT ?this
+            WHERE {
+                ?this a ex:AtribuicaoDePoder .
+                FILTER NOT EXISTS {
+                    GRAPH ?g { ?this ?p ?o . }
+                    ?g ex:derivadaDe ?fonte .
+                    ?fonte a ex:FonteContrato .
+                }
+            }
+        """ ;
+    ] .
+
+### Shape: Validate that dataAssinatura property has sourcing
+ex:DataAssinaturaComFonteShape a sh:NodeShape ;
+    sh:targetClass ex:ContratoSocial ;
+    sh:sparql [
+        sh:message "A propriedade dataAssinatura deve estar em um grafo nomeado com fonte." ;
+        sh:select """
+            SELECT ?this
+            WHERE {
+                ?this a ex:ContratoSocial .
+                ?this ex:dataAssinatura ?data .
+                FILTER NOT EXISTS {
+                    GRAPH ?g { ?this ex:dataAssinatura ?data . }
+                    ?g ex:derivadaDe ?fonte .
+                    ?fonte a ex:FonteContrato .
+                }
+            }
+        """ ;
+    ] .
+
+### Shape: Empresa deve ter pelo menos um administrador e um CNPJ
+ex:EmpresaShape a sh:NodeShape ;
+    sh:targetClass ex:Empresa ;
+    sh:property [
+        sh:path ex:temAdministrador ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path ex:temCNPJ ;
+        sh:minCount 1 ;
+        sh:pattern "^\\d{2}\\.\\d{3}\\.\\d{3}/\\d{4}-\\d{2}$" ;
+        sh:message "O CNPJ deve estar no formato 00.000.000/0000-00" ;
+    ] .
+
+### Shape: Administrador deve ter nome e CPF
+ex:AdministradorShape a sh:NodeShape ;
+    sh:targetClass ex:Administrador ;
+    sh:property [
+        sh:path ex:temNome ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path ex:temMandato ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path ex:temCPF ;
+        sh:minCount 1 ;
+        sh:pattern "^\\d{3}\\.\\d{3}\\.\\d{3}-\\d{2}$" ;
+        sh:message "O CPF deve estar no formato 000.000.000-00" ;
+    ] .
+
+### Shape: Mandato
+ex:MandatoShape a sh:NodeShape ;
+    sh:targetClass ex:Mandato ;
+    sh:property [
+        sh:path ex:temDataInicio ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:pattern "^(?:19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$" ;
+    ] ;
+    sh:property [
+        sh:path ex:temDataFim ;
+        sh:minCount 0 ;
+        sh:maxCount 1 ;
+        sh:pattern "^(?:19|20)\\d{2}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$" ;
+    ] .
+
+### Shape: Atribuição de Poder deve ter exatamente um paraPoder
+### NOTA: Sem lista fixa de poderes - aceita qualquer ex:Poder
+ex:AtribuicaoDePoderShape a sh:NodeShape ;
+    sh:targetClass ex:AtribuicaoDePoder ;
+    sh:property [
+        sh:path ex:paraPoder ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class ex:Poder ;
+    ] ;
+    sh:property [
+        sh:path ex:temRestricaoDeGovernanca ;
+        sh:minCount 0 ;
+    ] .
+
+### Shape: Poder deve ter descrição
+ex:PoderShape a sh:NodeShape ;
+    sh:targetClass ex:Poder ;
+    sh:property [
+        sh:path ex:temDescricao ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Poder deve ter uma descrição textual." ;
+    ] .
+
+### Shape: Limitação deve ter tipo válido
+ex:LimitacaoShape a sh:NodeShape ;
+    sh:targetClass ex:Limitacao ;
+    sh:property [
+        sh:path ex:tipoLimitacao ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            ex:ExigeAprovacaoPrevia
+            ex:ExigeAssinaturaOutroCargo
+            ex:VedacaoTotalAoAto
+            ex:PrazoLimitado
+            ex:PrazoLimitadoSemValorDefinido
+            ex:OutroTipoLimitacao
+        ) ;
+    ] .
+
+### Condicional: Se tipoLimitacao for Outro, descricaoLimitacao deve existir
+ex:LimitacaoOutroDescricaoShape a sh:NodeShape ;
+    sh:targetClass ex:Limitacao ;
+    sh:sparql [
+        sh:message "Se tipoLimitacao for Outro, então descricaoLimitacao deve estar presente." ;
+        sh:select """
+            SELECT ?this
+            WHERE {
+                ?this ex:tipoLimitacao ex:OutroTipoLimitacao .
+                FILTER NOT EXISTS { ?this ex:descricaoLimitacao ?desc . }
+            }
+        """ ;
+    ] .
+
+### Condicional: Se tipoLimitacao for PrazoLimitado, temValorLimite deve existir
+ex:LimitacaoPrazoValorShape a sh:NodeShape ;
+    sh:targetClass ex:Limitacao ;
+    sh:sparql [
+        sh:message "Se tipoLimitacao for PrazoLimitado, então temValorLimite deve estar presente." ;
+        sh:select """
+            SELECT ?this
+            WHERE {
+                ?this ex:tipoLimitacao ex:PrazoLimitado .
+                FILTER NOT EXISTS { ?this ex:temValorLimite ?valor . }
+                FILTER NOT EXISTS { ?this ex:tipoLimitacao ex:PrazoLimitadoSemValorDefinido . }
+            }
+        """ ;
+    ] .
+
+### Shape: Restrição de Governança deve ter tipo válido
+ex:RestricaoDeGovernancaShape a sh:NodeShape ;
+    sh:targetClass ex:RestricaoDeGovernanca ;
+    sh:property [
+        sh:path ex:tipoRestricaoGovernanca ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            ex:ReuniaoSocios
+            ex:ReuniaoDiretoria
+            ex:ConselhoAdministracao
+            ex:AssembleiaGeral
+            ex:OutroTipoRestricao
+        ) ;
+    ] ;
+    sh:property [
+        sh:path ex:composicaoAssinaturas ;
+        sh:maxCount 1 ;
+        sh:in (
+            ex:DoisOuMaisDiretores
+            ex:DiretorMaisProcurador
+            ex:OutroAdministradorNomeado
+            ex:OutroTipoComposicao
+        ) ;
+    ] .
+
+### Condicional: Se tipoRestricaoGovernanca for Outro, descricaoRestricaoGovernanca deve existir
+ex:RestricaoGovernancaOutroDescricaoShape a sh:NodeShape ;
+    sh:targetClass ex:RestricaoDeGovernanca ;
+    sh:sparql [
+        sh:message "Se tipoRestricaoGovernanca for Outro, então descricaoRestricaoGovernanca deve estar presente." ;
+        sh:select """
+            SELECT ?this
+            WHERE {
+                ?this ex:tipoRestricaoGovernanca ex:OutroTipoRestricao .
+                FILTER NOT EXISTS { ?this ex:descricaoRestricaoGovernanca ?desc . }
+            }
+        """ ;
+    ] .
+
+### Data de assinatura
+ex:ContratoSocialShape a sh:NodeShape ;
+    sh:targetClass ex:ContratoSocial ;
+    sh:property [
+        sh:path ex:dataAssinatura ;
+        sh:datatype xsd:date ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path ex:estabelece ;
+        sh:class ex:Empresa ;
+        sh:minCount 1 ;
+    ] .

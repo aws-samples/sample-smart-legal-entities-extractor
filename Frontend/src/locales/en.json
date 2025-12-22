@@ -1,0 +1,125 @@
+{
+  "home": {
+    "searchPlaceholder": "Search contracts",
+    "upload": {
+      "dropHere": "Drop here",
+      "pdfOnly": "PDF only",
+      "sendContract": "Send contract",
+      "language": "Document language",
+      "modalDescription": "Select a PDF document and choose the document language.",
+      "dragOrClick": "Drag contract or click here",
+      "uploading": "Uploading...",
+      "submit": "Submit"
+    },
+    "status": {
+      "all": "All statuses",
+      "RUNNING": "Processing",
+      "SUCCEEDED": "Completed",
+      "FAILED": "Failed",
+      "TIMED_OUT": "Timed Out",
+      "ABORTED": "Cancelled"
+    }
+  },
+  "common": {
+    "cancel": "Cancel",
+    "previous": "Previous",
+    "next": "Next",
+    "reset": "Reset",
+    "page": "Page"
+  },
+  "upload": {
+    "success": "Contract uploaded successfully",
+    "error": "Upload failed"
+  },
+  "table": {
+    "noResults": "No results.",
+    "showing": "Showing {{start}}-{{end}} of {{total}}",
+    "rowsPerPage": "Rows per page",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "Page {{page}} of {{total}}"
+  },
+  "jobs": {
+    "columns": {
+      "filename": "File",
+      "sentAt": "Sent at",
+      "finishedAt": "Finished at",
+      "status": "Status"
+    }
+  },
+  "job": {
+    "contract": "Contract",
+    "contractData": "Contract Data",
+    "contractDataJson": "Contract Data (JSON)",
+    "reasoning": "Reasoning",
+    "formView": "Form View",
+    "jsonView": "JSON View",
+    "zoomOut": "Zoom Out",
+    "zoomIn": "Zoom In",
+    "resetZoom": "Reset Zoom",
+    "previousPage": "Previous page",
+    "nextPage": "Next page",
+    "pageOf": "Page {{page}} of {{total}}",
+    "loadingPdf": "Loading PDF document...",
+    "pdfLoadError": "Failed to load PDF",
+    "pdfLoadErrorDetail": "Please check if the PDF file exists"
+  },
+  "form": {
+    "companyInfo": "Company Information",
+    "contractInfo": "Contract Information",
+    "officers": "Officers",
+    "showSource": "Show source",
+    "notSpecified": "Not specified",
+    "notInformed": "Not informed",
+    "limitation": "Limitation",
+    "limitationNotSpecified": "Limitation not specified",
+    "companyName": "Company name",
+    "corporateName": "Corporate Name",
+    "cnpj": "CNPJ",
+    "ein": "EIN",
+    "address": "Address",
+    "stateOfIncorporation": "State of Incorporation",
+    "incorporationDate": "Incorporation date",
+    "contractDate": "Contract date",
+    "filingDate": "Filing date",
+    "certificateInfo": "Certificate Information",
+    "effectiveDate": "Effective date",
+    "expirationDate": "Expiration date",
+    "name": "Name",
+    "cpf": "CPF",
+    "position": "Position",
+    "term": "Term",
+    "powers": "Powers",
+    "limitations": "Limitations",
+    "restrictions": "Restrictions",
+    "governanceBody": "Governance body",
+    "source": "Source",
+    "page": "Page",
+    "excerpt": "Excerpt",
+    "signingDate": "Signing date",
+    "active": "Active",
+    "defaultGovernanceRestrictions": "Default governance restrictions",
+    "noDefaultRestriction": "No default restriction",
+    "requires": "Requires",
+    "signatures": "signatures",
+    "present": "present",
+    "since": "Since",
+    "datesNotFound": "Dates not found",
+    "undetermined": "Undetermined"
+  },
+  "json": {
+    "sources": "Sources",
+    "copy": "Copy",
+    "searchPlaceholder": "Search in JSON..."
+  },
+  "errors": {
+    "title": "Oops!",
+    "message": "Sorry, an unexpected error occurred.",
+    "backHome": "Back to home",
+    "errorObject": "Error Object"
+  },
+  "aiDisclaimer": {
+    "text": "AI can make mistakes. All data should be reviewed before making decisions.",
+    "linkText": "AWS Responsible AI Policy"
+  }
+}

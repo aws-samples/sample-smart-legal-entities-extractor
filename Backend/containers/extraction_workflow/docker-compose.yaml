@@ -1,0 +1,101 @@
+# Licensed under the MIT License. See the LICENSE accompanying this file
+# for the specific language governing permissions and limitations under
+# the License.
+
+# docker-compose.yml
+
+services:
+  # X-Ray Daemon Service
+  xray-daemon:
+    image: public.ecr.aws/xray/aws-xray-daemon:latest
+    command: ["-n", "us-east-1", "-l", "debug"]  # -o for local mode, -n for region, -l for log level
+    ports:
+      - "2000:2000/udp"  # X-Ray daemon port
+      - "2000:2000/tcp"  # TCP port for health checks
+    environment:
+      - AWS_REGION=us-east-1
+      # For local development, you can use these for testing
+      # In production on ECS, these come from task role
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - AWS_SESSION_TOKEN=${AWS_SESSION_TOKEN:-}
+      - AWS_XRAY_DAEMON_BATCH_SIZE=5
+    volumes:
+      # Optional: mount AWS credentials if not using env vars
+      - ~/.aws:/root/.aws:ro
+    networks:
+      - xray-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:2000/_aws/xray/ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Your LangGraph Application
+  langgraph-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      xray-daemon:
+        condition: service_started
+    environment:
+      # X-Ray Configuration - automatically uses xray-daemon:2000 for local dev
+      - AWS_XRAY_DAEMON_ADDRESS=xray-daemon:2000
+      - AWS_XRAY_TRACING_NAME=extraction-workflow-local
+      - AWS_XRAY_CONTEXT_MISSING=LOG_ERROR
+      - AWS_XRAY_SDK_ENABLED=true
+
+      # AWS Configuration
+      - AWS_REGION=${AWS_REGION:-us-east-1}
+      - AWS_DEFAULT_REGION=${AWS_REGION:-us-east-1}
+
+      # Task Configuration - pass S3 document details
+      - INPUT_BUCKET=${INPUT_BUCKET:-}
+      - TASK_INPUT=${TASK_INPUT:-}
+      - TASK_TOKEN=${TASK_TOKEN:-}
+
+      # Application Configuration
+      - POWERTOOLS_SERVICE_NAME=extraction_task
+      - POWERTOOLS_LOG_LEVEL=${LOG_LEVEL:-INFO}
+
+      # AWS Credentials (for local development)
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - AWS_SESSION_TOKEN=${AWS_SESSION_TOKEN:-}
+
+    volumes:
+      # Mount AWS credentials if using file-based auth
+      - ~/.aws:/root/.aws:ro
+    networks:
+      - xray-network
+    # Task will run and exit - don't restart automatically
+    restart: "no"
+    # Override for development if you want to keep container running for debugging
+    # command: ["tail", "-f", "/dev/null"]
+
+  # Optional: LocalStack for local AWS services testing
+  localstack:
+    image: localstack/localstack:latest
+    ports:
+      - "4566:4566"  # LocalStack edge port
+    environment:
+      - SERVICES=s3,bedrock  # Only services you need
+      - DEBUG=1
+      - DATA_DIR=/tmp/localstack/data
+      - DOCKER_HOST=unix:///var/run/docker.sock
+    volumes:
+      - "./tmp/localstack:/tmp/localstack"
+      - "/var/run/docker.sock:/var/run/docker.sock"
+    networks:
+      - xray-network
+    profiles:
+      - localstack  # Optional profile
+
+networks:
+  xray-network:
+    driver: bridge
+
+volumes:
+  localstack_data:

@@ -1,0 +1,57 @@
+# Licensed under the MIT License. See the LICENSE accompanying this file
+# for the specific language governing permissions and limitations under
+# the License.
+
+[tool.poetry]
+name = "extraction-workflow"
+version = "0.1.0"
+description = ""
+authors = ["PACE LatAm <aws-latam-pace@amazon.com>"]
+license = "ASL"
+
+[tool.poetry.dependencies]
+python = "^3.13"
+langchain-aws = "^0.2.27"
+langchain-core = "^0.3.66"
+boto3 = "^1.38.44"
+langgraph = "^0.4.10"
+pyyaml = "^6.0.2"
+pyshacl = "^0.30.1"
+rdflib = "^7.1.4"
+pypdfium2 = "5.2.0"
+pillow = "^11.2.1"
+more-itertools = "^10.7.0"
+fastapi = "^0.115.13"
+uvicorn = {extras = ["standard"], version = "^0.34.3"}
+aws-lambda-powertools = {extras = ["parser"], version = "^3.15.1"}
+jinja2 = "^3.1.6"
+aws-xray-sdk = "^2.14.0"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+show_error_codes = true
+enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
+
+# For external libraries without stubs
+ignore_missing_imports = true
+
+# Per-module configuration
+[[tool.mypy.overrides]]
+module = "tests.*"
+disallow_untyped_defs = false
+
+[[tool.mypy.overrides]]
+module = "legacy.*"
+ignore_errors = true

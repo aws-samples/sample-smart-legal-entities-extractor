@@ -1,0 +1,22 @@
+{
+  "name": "video-demos",
+  "version": "1.0.0",
+  "description": "Automated video generation for contract extraction application demos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "convert": "tsx scripts/convert-videos.ts",
+    "convert:no-gif": "tsx scripts/convert-videos.ts --no-gif",
+    "convert:docker": "tsx scripts/convert-videos.ts --docker"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "@aws-sdk/client-polly": "^3.713.0",
+    "dotenv": "^17.2.3",
+    "tsx": "^4.19.2",
+    "typescript": "^5.0.0"
+  }
+}

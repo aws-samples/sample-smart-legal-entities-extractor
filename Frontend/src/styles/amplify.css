@@ -1,0 +1,48 @@
+/*
+Copyright 2025 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+SPDX-License-Identifier: LicenseRef-.amazon.com.-AmznSL-1.0
+*/
+
+@layer base, amplify;
+@import "@aws-amplify/ui-react/styles.layer.css";
+
+:root,
+[data-amplify-theme] {
+  --amplify-fonts-default-static: var(--font-sans);
+  --amplify-fonts-default-variable: var(--font-sans);
+}
+
+/* Amplify Theming */
+[data-amplify-authenticator] [data-amplify-router] {
+  box-shadow: var(--shadow-2xl);
+  @apply border-foreground/20;
+  border-bottom-left-radius: var(--radius-xl);
+  border-bottom-right-radius: var(--radius-xl);
+}
+[data-amplify-authenticator] {
+  height: 100vh;
+
+  [data-amplify-router] {
+    @apply rounded-xl;
+  }
+
+  [data-amplify-form] {
+    .amplify-button--primary {
+      @apply rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background focus:outline-none focus:ring-4 sm:text-base;
+    }
+
+    * {
+      @apply focus:ring-3 focus:outline-none focus:ring-blue-600;
+    }
+
+    .amplify-field__show-password {
+      @apply border-l-0 bg-secondary hover:border-accent-foreground hover:bg-secondary hover:text-foreground;
+    }
+  }
+
+  [data-amplify-footer] {
+    .amplify-button--link {
+      @apply text-foreground hover:bg-secondary;
+    }
+  }
+}

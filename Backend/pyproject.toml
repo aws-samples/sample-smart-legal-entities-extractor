@@ -1,0 +1,34 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Contract Data Extractor Backend"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "aws-cdk-lib>=2.170.0",
+    "constructs>=10.0.0,<11.0.0",
+    "cdk-nag>=2.36.26",
+    "aws-cdk.aws-lambda-python-alpha>=2.170.0a0",
+    "boto3>=1.38.44",
+    "requests>=2.32.4",
+    "python-dotenv>=1.1.1",
+]
+
+[dependency-groups]
+dev = [
+    # Testing
+    "pytest==8.4.1",
+    "moto[s3,stepfunctions]==5.1.6",
+    "faker==37.4.0",
+    # Linting and type checking
+    "ruff==0.8.4",
+    "mypy==1.16.1",
+    "boto3-stubs[s3,stepfunctions]",
+    # Lambda development (using layer in production)
+    "aws-lambda-powertools[all]",
+    # PDF generation for testing
+    "pdf2image",
+    "pillow",
+    "numpy",
+    "reportlab",
+]
