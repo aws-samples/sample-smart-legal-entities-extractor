@@ -27,7 +27,7 @@
     "@tailwindcss/postcss": "^4.1.17",
     "@tanstack/react-table": "^8.21.3",
     "aws-amplify": "^6.4.3",
-    "axios": "^1.10.0",
+    "axios": "^1.15.0",
     "class-variance-authority": "^0.7.0",
     "clsx": "^2.0.0",
     "i18next": "^25.7.1",
