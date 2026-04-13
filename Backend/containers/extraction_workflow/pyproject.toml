@@ -19,7 +19,7 @@ pyyaml = "^6.0.2"
 pyshacl = "^0.30.1"
 rdflib = "^7.1.4"
 pypdfium2 = "5.2.0"
-pillow = "^11.2.1"
+pillow = ">=11.2.1,<13.0.0"
 more-itertools = "^10.7.0"
 fastapi = "^0.115.13"
 uvicorn = {extras = ["standard"], version = "^0.34.3"}
