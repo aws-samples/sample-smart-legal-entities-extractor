@@ -17,7 +17,7 @@ dependencies = [
 [dependency-groups]
 dev = [
     # Testing
-    "pytest==8.4.1",
+    "pytest==9.0.3",
     "moto[s3,stepfunctions]==5.1.6",
     "faker==37.4.0",
     # Linting and type checking
